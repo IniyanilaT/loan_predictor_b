@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Default Predictor</title>
+</head>
+<body>
+    <h1>Loan Default Risk Predictor</h1>
+    <form action="/predict" method="POST">
+        RevolvingUtilizationOfUnsecuredLines: <input type="number" step="any" name="RevolvingUtilizationOfUnsecuredLines" required><br><br>
+        Age: <input type="number" step="any" name="age" required><br><br>
+        NumberOfTime30-59DaysPastDueNotWorse: <input type="number" step="any" name="NumberOfTime30_59DaysPastDueNotWorse" required><br><br>
+        DebtRatio: <input type="number" step="any" name="DebtRatio" required><br><br>
+        MonthlyIncome: <input type="number" step="any" name="MonthlyIncome" required><br><br>
+        NumberOfOpenCreditLinesAndLoans: <input type="number" step="any" name="NumberOfOpenCreditLinesAndLoans" required><br><br>
+        NumberOfTimes90DaysLate: <input type="number" step="any" name="NumberOfTimes90DaysLate" required><br><br>
+        NumberRealEstateLoansOrLines: <input type="number" step="any" name="NumberRealEstateLoansOrLines" required><br><br>
+        NumberOfTime60-89DaysPastDueNotWorse: <input type="number" step="any" name="NumberOfTime60_89DaysPastDueNotWorse" required><br><br>
+        NumberOfDependents: <input type="number" step="any" name="NumberOfDependents" required><br><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+        <p>Risk Probability: {{ probability }}%</p>
+    {% endif %}
+</body>
+</html>
